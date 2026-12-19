@@ -4,322 +4,413 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Rajesh N | Digital Marketing Portfolio</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-/* GLOBAL */
+:root {
+    --bg: #020617;
+    --card: #0f172a;
+    --cyan: #38bdf8;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
-    background: #020617;
-    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--white);
     line-height: 1.7;
 }
 
-:root {
-    --primary: #38bdf8;
-    --dark: #020617;
-    --card: rgba(255,255,255,0.05);
-    --text: #cbd5e1;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-/* NAVIGATION */
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 8%;
-    background: #020617;
+.section {
+    padding: 90px 0;
+}
+
+.section h2 {
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.section h2 span {
+    color: var(--cyan);
+}
+
+/* NAVBAR */
+
+header {
     position: sticky;
     top: 0;
     z-index: 100;
-    border-bottom: 1px solid rgba(56,189,248,.15);
+    background: rgba(2, 6, 23, 0.95);
+    border-bottom: 1px solid rgba(56,189,248,0.15);
+}
+
+nav {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 22px;
+    font-size: 25px;
     font-weight: 700;
-    color: var(--primary);
 }
 
-nav ul {
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-links {
     display: flex;
     gap: 25px;
     list-style: none;
+    flex-wrap: wrap;
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
+.nav-links a {
+    color: var(--muted);
     font-size: 13px;
+    transition: .3s;
 }
 
-nav a:hover {
-    color: var(--primary);
+.nav-links a:hover {
+    color: var(--cyan);
 }
 
 /* HERO */
 
 .hero {
     min-height: 90vh;
-    background:
-    linear-gradient(rgba(2,6,23,.75),rgba(2,6,23,.85)),
-    url('https://images.unsplash.com/photo-1557838923-2985c318be48')
-    center/cover no-repeat;
-
     display: flex;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px;
+    background:
+    radial-gradient(circle at 80% 30%, rgba(56,189,248,.12), transparent 30%);
 }
 
 .hero-content {
-    max-width: 850px;
-    padding: 45px;
-    border-radius: 20px;
-    background: rgba(0,0,0,.45);
-    backdrop-filter: blur(10px);
+    max-width: 800px;
+}
+
+.hero-tag {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .hero h1 {
-    font-size: 52px;
-    margin-bottom: 15px;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 20px 0;
 }
 
-.hero span {
-    color: var(--primary);
+.hero h1 span {
+    color: var(--cyan);
 }
 
 .hero p {
-    color: #cbd5e1;
-    font-size: 17px;
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
 }
 
 .btn {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 30px;
-    background: var(--primary);
-    color: #020617;
-    border-radius: 30px;
-    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 600;
+    display: inline-block;
     transition: .3s;
+}
+
+.btn-primary {
+    background: var(--cyan);
+    color: #020617;
+}
+
+.btn-outline {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
 }
 
 .btn:hover {
     transform: translateY(-4px);
-    box-shadow: 0 5px 25px rgba(56,189,248,.3);
 }
 
-/* GENERAL SECTIONS */
+/* ABOUT */
 
-.section {
-    padding: 75px 9%;
-}
-
-.section h2,
-.workflow-intro h2 {
+.about-content {
+    max-width: 850px;
+    margin: auto;
     text-align: center;
-    color: var(--primary);
-    font-size: 32px;
-    margin-bottom: 35px;
 }
 
-.section-description {
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* WORKFLOW */
+
+.workflow-intro {
     text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-    color: var(--text);
+    color: var(--muted);
+    max-width: 750px;
+    margin: -25px auto 45px;
 }
 
-.grid {
+.workflow-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
 
-.card {
+.workflow-card {
     background: var(--card);
-    border: 1px solid rgba(255,255,255,.08);
-    padding: 22px;
-    border-radius: 15px;
+    border: 1px solid rgba(56,189,248,.15);
+    padding: 28px;
+    border-radius: 12px;
     transition: .3s;
 }
 
-.card:hover {
-    transform: translateY(-7px);
-    border-color: var(--primary);
-}
-
-.card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    color: var(--primary);
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: var(--text);
-    font-size: 14px;
-}
-
-/* WORKFLOW SECTION */
-
-.workflow-section {
-    padding: 80px 8%;
-    background: #030b1c;
-}
-
-.workflow-intro {
-    max-width: 850px;
-    text-align: center;
-    margin: 0 auto 55px;
-}
-
-.workflow-intro p {
-    color: var(--text);
-    margin-bottom: 12px;
-}
-
-.workflow-step {
-    background: rgba(255,255,255,.035);
-    border: 1px solid rgba(56,189,248,.2);
-    border-radius: 18px;
-    padding: 30px;
-    margin-bottom: 35px;
-    transition: .3s;
-}
-
-.workflow-step:hover {
-    border-color: var(--primary);
+.workflow-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
 }
 
 .step-number {
-    display: inline-block;
-    color: var(--primary);
+    color: var(--cyan);
     font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
-.workflow-step h3 {
-    color: var(--primary);
-    font-size: 23px;
-    margin-bottom: 5px;
+.workflow-card h3 {
+    font-size: 19px;
+    margin: 10px 0;
 }
 
-.workflow-subtitle {
-    color: #94a3b8;
+.workflow-card p {
+    color: var(--muted);
     font-size: 13px;
-    margin-bottom: 20px;
 }
 
-.workflow-description {
-    color: var(--text);
-    margin-bottom: 25px;
-}
-
-.workflow-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    align-items: start;
-}
-
-.workflow-details h4 {
-    color: var(--primary);
-    margin: 20px 0 12px;
-}
-
-.workflow-details h4:first-child {
-    margin-top: 0;
-}
-
-.workflow-details ul {
-    padding-left: 20px;
-    color: var(--text);
-}
-
-.workflow-details li {
-    margin-bottom: 9px;
-    font-size: 14px;
-}
-
-/* FLOWCHART */
-
-.workflow-chart {
-    background: rgba(2,6,23,.85);
-    padding: 25px;
-    border-radius: 15px;
-    border: 1px solid rgba(56,189,248,.15);
-    text-align: center;
-}
-
-.workflow-chart h4 {
-    color: var(--primary);
-    margin-bottom: 22px;
+.flowchart {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
 .flow-node {
-    background: #0f2942;
-    border: 1px solid var(--primary);
-    color: white;
-    padding: 12px 15px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 500;
-    max-width: 310px;
-    margin: auto;
-    transition: .3s;
-}
-
-.flow-node:hover {
-    background: #164e73;
+    border: 1px solid rgba(56,189,248,.35);
+    background: rgba(56,189,248,.07);
+    padding: 9px 15px;
+    border-radius: 6px;
+    width: 90%;
+    text-align: center;
+    font-size: 12px;
 }
 
 .flow-arrow {
-    color: var(--primary);
-    font-size: 23px;
-    line-height: 1.7;
+    color: var(--cyan);
+    font-size: 18px;
+    line-height: 1;
 }
 
-.workflow-tools {
-    color: #94a3b8;
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--card);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(56,189,248,.12);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+}
+
+.service-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.service-card p {
+    color: var(--muted);
     font-size: 13px;
-    margin-top: 20px;
 }
 
-.workflow-goal {
-    background: rgba(56,189,248,.07);
-    border-left: 3px solid var(--primary);
-    padding: 15px;
-    margin-top: 25px;
-    color: var(--text);
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.skill {
+    background: var(--card);
+    border: 1px solid rgba(56,189,248,.15);
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
     font-size: 14px;
+    transition: .3s;
 }
 
-.workflow-goal strong {
-    color: var(--primary);
+.skill:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+/* EXPERIENCE */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.company-card {
+    background: var(--card);
+    border: 1px solid rgba(56,189,248,.15);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: .3s;
+}
+
+.company-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--cyan);
+}
+
+.company-logo {
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.company-logo img {
+    max-width: 150px;
+    max-height: 75px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.company-card h3 {
+    font-size: 15px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid rgba(56,189,248,.15);
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.project-card h3 {
+    color: var(--cyan);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* WHY HIRE ME */
+
+.why-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.why-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+/* CONTACT */
+
+.contact-content {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(56,189,248,.15);
+}
+
+.contact-content p {
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.contact-content a {
+    color: var(--cyan);
 }
 
 /* FOOTER */
@@ -327,65 +418,81 @@ nav a:hover {
 footer {
     text-align: center;
     padding: 25px;
-    background: #020617;
-    color: #94a3b8;
-    border-top: 1px solid rgba(255,255,255,.08);
+    border-top: 1px solid rgba(56,189,248,.15);
+    color: var(--muted);
+    font-size: 12px;
 }
 
 /* RESPONSIVE */
 
-@media(max-width:768px) {
-
-    nav {
-        flex-direction: column;
-        gap: 12px;
+@media(max-width: 900px) {
+    .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    nav ul {
-        flex-wrap: wrap;
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
         justify-content: center;
         gap: 12px;
     }
 
-    nav a {
+    .nav-links a {
         font-size: 11px;
     }
 
-    .hero h1 {
-        font-size: 35px;
-    }
-
-    .hero p {
-        font-size: 14px;
+    .hero {
+        min-height: 75vh;
     }
 
     .section {
-        padding: 55px 5%;
+        padding: 65px 0;
     }
 
-    .workflow-section {
-        padding: 55px 5%;
+    .section h2 {
+        font-size: 30px;
     }
 
-    .workflow-content {
+    .workflow-grid,
+    .services-grid,
+    .projects-grid {
         grid-template-columns: 1fr;
     }
 
-    .workflow-step {
-        padding: 20px;
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .workflow-step h3 {
-        font-size: 20px;
+    .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
     }
 
-    .workflow-intro h2,
-    .section h2 {
-        font-size: 26px;
+    .company-card {
+        padding: 20px 10px;
     }
 
+    .company-card h3 {
+        font-size: 12px;
+    }
+
+    .contact-content {
+        padding: 25px 15px;
+    }
 }
-
 </style>
 </head>
 
@@ -393,960 +500,452 @@ footer {
 
 <!-- NAVIGATION -->
 
+<header>
 <nav>
+    <a href="#home" class="logo">RAJESH<span>.</span></a>
 
-<div class="logo">Rajesh N.</div>
-
-<ul>
-<li><a href="#about">About</a></li>
-<li><a href="#workflow">Workflow</a></li>
-<li><a href="#services">Services</a></li>
-<li><a href="#skills">Skills</a></li>
-<li><a href="#experience">Experience</a></li>
-<li><a href="#projects">Projects</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 </nav>
-
+</header>
 
 <!-- HERO -->
 
-<section class="hero">
+<section class="hero" id="home">
+<div class="container">
+    <div class="hero-content">
+        <span class="hero-tag">DIGITAL MARKETING EXECUTIVE</span>
 
-<div class="hero-content">
+        <h1>
+            Turning Digital Ideas Into
+            <span>Real Growth.</span>
+        </h1>
 
-<h1>Hi, I'm <span>Rajesh N</span></h1>
+        <p>
+            I am a Digital Marketing Executive passionate about SEO,
+            Social Media Marketing, Google Ads and Meta Ads.
+            I help businesses improve their online presence,
+            reach the right audience and generate quality leads.
+        </p>
 
-<p>
-SEO Expert | Paid Ads Specialist |
-Social Media Growth Strategist
-</p>
-
-<a href="#contact" class="btn">Hire Me</a>
-
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">Let's Connect</a>
+            <a href="#experience" class="btn btn-outline">View Experience</a>
+        </div>
+    </div>
 </div>
-
 </section>
-
 
 <!-- ABOUT -->
 
 <section class="section" id="about">
+<div class="container">
+    <h2>About <span>Me</span></h2>
 
-<h2>About Me</h2>
+    <div class="about-content">
+        <p>
+            I am a Digital Marketing Executive with hands-on experience
+            in SEO, Social Media Marketing, Meta Ads and Google Ads.
+            My focus is on understanding business goals and creating
+            practical digital marketing strategies that deliver results.
+        </p>
 
-<p class="section-description">
+        <p>
+            I have worked on business websites, social media platforms,
+            content planning, paid advertising campaigns, keyword research,
+            website optimization and performance reporting.
+        </p>
 
-Results-driven Digital Marketing Executive with expertise in SEO,
-Paid Ads, and Social Media Marketing. Experienced in website
-optimization, lead generation, content strategy, and building
-strong digital brand presence through data-driven marketing strategies.
-
-</p>
-
+        <p>
+            I believe successful digital marketing starts with understanding
+            the business, identifying the target audience and continuously
+            improving performance through data.
+        </p>
+    </div>
+</div>
 </section>
 
+<!-- WORKFLOW -->
 
-<!-- MY DIGITAL MARKETING WORKFLOW -->
+<section class="section" id="workflow">
+<div class="container">
 
-<section class="workflow-section" id="workflow">
+    <h2>My Digital Marketing <span>Workflow</span></h2>
 
-<div class="workflow-intro">
+    <p class="workflow-intro">
+        My step-by-step approach to understanding a business,
+        planning strategies, executing campaigns and measuring growth.
+    </p>
 
-<h2>My Digital Marketing Workflow</h2>
+    <div class="workflow-grid">
 
-<p><strong>From Business Understanding to Performance Optimization</strong></p>
+        <div class="workflow-card">
+            <span class="step-number">STEP 01</span>
+            <h3>Business Understanding & Research</h3>
+            <p>Understand the business, products, services, goals and target audience.</p>
 
-<p>
-My approach to digital marketing starts with understanding the business,
-identifying its target audience, analyzing its online presence, and creating
-data-driven marketing strategies to generate leads, improve brand visibility,
-and increase conversions.
-</p>
+            <div class="flowchart">
+                <div class="flow-node">Select Business</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Understand Products & Services</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Identify Target Audience</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Study Competitors</div>
+            </div>
+        </div>
 
+        <div class="workflow-card">
+            <span class="step-number">STEP 02</span>
+            <h3>Website & Digital Presence Audit</h3>
+            <p>Review the website and all available digital platforms.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Website Audit</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Social Media Audit</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Mobile Experience & Page Speed</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">CTA, Contact & Trust Elements</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 03</span>
+            <h3>Complete SEO Audit</h3>
+            <p>Analyze technical, on-page, off-page and local SEO opportunities.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Technical SEO</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">On-Page SEO</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Off-Page SEO & Backlinks</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Keyword Research & Local SEO</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 04</span>
+            <h3>Customer Intent & Campaign Planning</h3>
+            <p>Understand customer needs and plan the right marketing approach.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Identify Customer Problems</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Understand Search Intent</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Define Campaign Goals</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Prepare Marketing Strategy</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 05</span>
+            <h3>Build a Meta Ads Strategy</h3>
+            <p>Create campaigns with suitable objectives, audiences and creatives.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Choose Campaign Objective</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Audience & Location Targeting</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Ad Creative & Copywriting</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Launch & Optimize Campaign</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 06</span>
+            <h3>Landing Page Creation & Optimization</h3>
+            <p>Build a user-friendly landing page focused on conversions.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Understand Campaign Offer</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Create Landing Page Structure</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Add CTA & Contact Options</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Test User Experience</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 07</span>
+            <h3>Content Strategy & Planning</h3>
+            <p>Plan relevant content to educate, engage and convert customers.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Content Research</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Choose Content Pillars</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Create Content Calendar</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Publish & Engage</div>
+            </div>
+        </div>
+
+        <div class="workflow-card">
+            <span class="step-number">STEP 08</span>
+            <h3>Analytics, Tracking & Reporting</h3>
+            <p>Measure performance and improve campaigns using data.</p>
+
+            <div class="flowchart">
+                <div class="flow-node">Set Up Tracking</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Monitor Campaign Metrics</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Analyze Results</div>
+                <span class="flow-arrow">↓</span>
+                <div class="flow-node">Prepare Reports & Optimize</div>
+            </div>
+        </div>
+
+    </div>
 </div>
-
-
-<!-- STEP 1 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 01</span>
-
-<h3>Business Understanding & Research</h3>
-
-<p class="workflow-subtitle">Research & Planning</p>
-
-<p class="workflow-description">
-Before starting any marketing activity, I understand the business,
-its services, target market, competitors and business objectives.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>What I Analyze</h4>
-
-<ul>
-<li>Understand the business model and industry.</li>
-<li>Identify products and services.</li>
-<li>Understand business goals and objectives.</li>
-<li>Identify target locations and service areas.</li>
-<li>Analyze competitors and their marketing activities.</li>
-<li>Identify the Unique Selling Proposition (USP).</li>
-<li>Understand customer needs and expectations.</li>
-<li>Identify business strengths and weaknesses.</li>
-</ul>
-
-<h4>Example: Local Healthcare Business</h4>
-
-<p>
-Understand treatments, specialities, doctors, consultation process,
-service locations and appointment booking methods.
-</p>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Business Research Flowchart</h4>
-
-<div class="flow-node">Select Business / Industry</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Understand Business Model</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify Products & Services</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Analyze Target Audience</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Competitor Research</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify USP & Business Goals</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Research Summary & Planning</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Understand the business completely before creating a marketing strategy.
-</div>
-
-</div>
-
-
-<!-- STEP 2 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 02</span>
-
-<h3>Website & Digital Presence Audit</h3>
-
-<p class="workflow-subtitle">Digital Presence Analysis</p>
-
-<p class="workflow-description">
-Audit the complete online presence to identify gaps, opportunities
-and areas that need improvement.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Social Media Audit</h4>
-
-<ul>
-<li>Instagram, Facebook, YouTube and LinkedIn presence.</li>
-<li>Profile optimization and business information.</li>
-<li>Content quality and posting consistency.</li>
-<li>Audience engagement and follower growth.</li>
-<li>Competitor social media analysis.</li>
-<li>Previous campaign performance.</li>
-<li>Brand consistency across platforms.</li>
-</ul>
-
-<h4>Website Audit</h4>
-
-<ul>
-<li>Homepage design and structure.</li>
-<li>Clear headline and Call-to-Action (CTA).</li>
-<li>Service pages and content quality.</li>
-<li>Contact details and enquiry accessibility.</li>
-<li>Mobile responsiveness and user experience.</li>
-<li>Website loading speed.</li>
-<li>Navigation and user-friendly structure.</li>
-<li>Testimonials and customer reviews.</li>
-<li>Trust badges and certifications.</li>
-<li>Contact forms and enquiry process.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Digital Presence Audit Flowchart</h4>
-
-<div class="flow-node">Check Online Business Presence</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Social Media Audit</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Website Structure Audit</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Check Mobile Experience</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Analyze Speed & Navigation</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Check CTA & Contact Accessibility</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify Gaps & Improvements</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Identify why visitors leave without contacting the business and improve user experience and conversions.
-</div>
-
-</div>
-
-
-<!-- STEP 3 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 03</span>
-
-<h3>Complete SEO Audit</h3>
-
-<p class="workflow-subtitle">Search Engine Optimization</p>
-
-<p class="workflow-description">
-Perform a detailed SEO audit to understand the website's search performance
-and identify opportunities to improve organic rankings and traffic.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Technical SEO Audit</h4>
-
-<ul>
-<li>Website crawlability and indexability.</li>
-<li>XML Sitemap and Robots.txt analysis.</li>
-<li>HTTPS and SSL verification.</li>
-<li>Broken links and 404 errors.</li>
-<li>Redirect and canonical tag issues.</li>
-<li>Mobile-friendliness and Core Web Vitals.</li>
-<li>Duplicate pages and URL structure.</li>
-</ul>
-
-<h4>On-Page SEO Audit</h4>
-
-<ul>
-<li>Title tag optimization.</li>
-<li>Meta description optimization.</li>
-<li>H1, H2 and H3 heading structure.</li>
-<li>Keyword placement.</li>
-<li>Image ALT text optimization.</li>
-<li>Internal linking structure.</li>
-<li>Content quality and relevance.</li>
-<li>Schema markup and keyword cannibalization.</li>
-</ul>
-
-<h4>Off-Page SEO Audit</h4>
-
-<ul>
-<li>Backlink profile analysis.</li>
-<li>Referring domains.</li>
-<li>Link quality and spam checks.</li>
-<li>Competitor backlink analysis.</li>
-<li>Brand mentions and link-building opportunities.</li>
-</ul>
-
-<h4>Local SEO Audit</h4>
-
-<ul>
-<li>Google Business Profile optimization.</li>
-<li>Business name, address and phone consistency.</li>
-<li>Business categories.</li>
-<li>Local keyword optimization.</li>
-<li>Google Maps visibility.</li>
-<li>Customer reviews and local citations.</li>
-</ul>
-
-<h4>Keyword Research</h4>
-
-<ul>
-<li>Primary and secondary keywords.</li>
-<li>High-intent and long-tail keywords.</li>
-<li>Search volume and keyword difficulty.</li>
-<li>Competitor ranking keywords.</li>
-<li>Content gap identification.</li>
-<li>Keyword mapping to website pages.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>SEO Audit Flowchart</h4>
-
-<div class="flow-node">Website SEO Audit</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Technical SEO Analysis</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">On-Page SEO Analysis</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Off-Page SEO Analysis</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Local SEO Analysis</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Keyword & Competitor Research</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify SEO Issues</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">SEO Strategy & Action Plan</div>
-
-</div>
-
-</div>
-
-<p class="workflow-tools">
-<strong>Tools:</strong> Google Search Console, Google Analytics 4,
-Google Business Profile, Ahrefs, SEMrush, PageSpeed Insights and Screaming Frog.
-</p>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Improve search visibility, organic traffic, keyword rankings and local search performance.
-</div>
-
-</div>
-
-
-<!-- STEP 4 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 04</span>
-
-<h3>Customer Intent & Campaign Planning</h3>
-
-<p class="workflow-subtitle">Customer Research</p>
-
-<p class="workflow-description">
-Understand customer behaviour, search intent, buying decisions and
-the right marketing channels before launching campaigns.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>What I Analyze</h4>
-
-<ul>
-<li>Who are the potential customers?</li>
-<li>What problems are they facing?</li>
-<li>What services are they searching for?</li>
-<li>What motivates them to take action?</li>
-<li>What are their common doubts and objections?</li>
-<li>Which platforms do they use?</li>
-<li>What content attracts their attention?</li>
-<li>What makes them trust a business?</li>
-</ul>
-
-<h4>Customer Intent Categories</h4>
-
-<ul>
-<li>Awareness – Customers identify their problems.</li>
-<li>Consideration – Customers explore solutions.</li>
-<li>Decision – Customers compare providers.</li>
-<li>Conversion – Customers enquire or book.</li>
-</ul>
-
-<h4>Campaign Planning</h4>
-
-<ul>
-<li>Campaign objective selection.</li>
-<li>Audience segmentation.</li>
-<li>Location and demographic targeting.</li>
-<li>Interest and behaviour targeting.</li>
-<li>Ad set structure.</li>
-<li>Creative and copy planning.</li>
-<li>Budget allocation and CTA selection.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Customer Journey Flowchart</h4>
-
-<div class="flow-node">Identify Target Customers</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Understand Customer Problems</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Analyze Customer Intent</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Awareness</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Consideration</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Decision</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Conversion</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Reach the right audience with the right message at the right stage of the customer journey.
-</div>
-
-</div>
-
-
-<!-- STEP 5 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 05</span>
-
-<h3>Build a Meta Ads Strategy</h3>
-
-<p class="workflow-subtitle">Paid Advertising</p>
-
-<p class="workflow-description">
-Develop a Meta Ads strategy based on customer research to reach
-the right audience with the right advertising message.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Strategy Development</h4>
-
-<ul>
-<li>Identify ideal customer profiles.</li>
-<li>Understand customer pain points.</li>
-<li>Research audience interests and behaviours.</li>
-<li>Develop attention-grabbing ad hooks.</li>
-<li>Create problem-solving ad messages.</li>
-<li>Select suitable campaign objectives.</li>
-<li>Plan audience targeting and segmentation.</li>
-<li>Decide campaign budgets.</li>
-<li>Create different creatives for testing.</li>
-<li>Implement retargeting strategies.</li>
-</ul>
-
-<h4>Ad Creative Formats</h4>
-
-<ul>
-<li>Static image ads.</li>
-<li>Carousel ads.</li>
-<li>Reels and video ads.</li>
-<li>Testimonial ads.</li>
-<li>Offer-based ads.</li>
-<li>Lead generation ads.</li>
-<li>WhatsApp message campaigns.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Meta Ads Campaign Flowchart</h4>
-
-<div class="flow-node">Define Campaign Objective</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify Target Audience</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Select Location & Interests</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Plan Budget & Ad Sets</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Create Ad Copy & Creatives</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Launch Meta Ads</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Monitor Leads & Performance</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Optimize & Retarget</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Generate quality leads, improve engagement and achieve better campaign performance.
-</div>
-
-</div>
-
-
-<!-- STEP 6 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 06</span>
-
-<h3>Landing Page Creation & Optimization</h3>
-
-<p class="workflow-subtitle">Conversion Optimization</p>
-
-<p class="workflow-description">
-Plan and optimize landing pages that turn advertising traffic
-and website visitors into potential customers.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Landing Page Structure</h4>
-
-<ul>
-<li>Strong headline and supporting subheadline.</li>
-<li>Clear and attractive CTA.</li>
-<li>Benefits and service features.</li>
-<li>Services overview.</li>
-<li>Customer ratings and social proof.</li>
-<li>Testimonials and achievements.</li>
-<li>Trust badges and certifications.</li>
-<li>Frequently Asked Questions.</li>
-<li>Simple enquiry form.</li>
-<li>Final CTA to encourage action.</li>
-</ul>
-
-<h4>Example CTAs</h4>
-
-<ul>
-<li>Book Your Appointment.</li>
-<li>Get a Free Consultation.</li>
-<li>Talk to Our Expert.</li>
-<li>Request a Free Quote.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Landing Page Flowchart</h4>
-
-<div class="flow-node">Understand Campaign Offer</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Plan Landing Page Structure</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Create Headline & CTA</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Add Benefits & Services</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Add Reviews & Trust Elements</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Build Enquiry Form</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Test Mobile & Desktop Experience</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Track & Optimize Conversions</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Reduce friction, build trust and increase landing page conversion rates.
-</div>
-
-</div>
-
-
-<!-- STEP 7 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 07</span>
-
-<h3>Content Strategy & Content Planning</h3>
-
-<p class="workflow-subtitle">Content Marketing</p>
-
-<p class="workflow-description">
-Develop a structured content strategy based on customer journey stages
-to build brand awareness, educate audiences, establish trust and generate enquiries.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Content Pillars</h4>
-
-<ul>
-<li>Awareness Content – Reach new audiences.</li>
-<li>Consideration Content – Educate customers.</li>
-<li>Trust-Building Content – Establish credibility.</li>
-<li>Conversion Content – Generate enquiries.</li>
-</ul>
-
-<h4>Content Formats & Ideas</h4>
-
-<ul>
-<li>Educational Reels.</li>
-<li>Doctor and Expert Reels.</li>
-<li>Customer Testimonials with consent.</li>
-<li>Treatment Myths vs Facts.</li>
-<li>FAQ Reels.</li>
-<li>Educational Carousels.</li>
-<li>Service and Offer Posts.</li>
-<li>Appointment CTA Reels.</li>
-</ul>
-
-<h4>Content Execution</h4>
-
-<ul>
-<li>Monthly content calendar.</li>
-<li>Topic and competitor research.</li>
-<li>Reel scripts and captions.</li>
-<li>SEO-friendly content writing.</li>
-<li>Hashtag research.</li>
-<li>Creative design coordination.</li>
-<li>Publishing and scheduling.</li>
-<li>Performance monitoring.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Content Planning Flowchart</h4>
-
-<div class="flow-node">Understand Target Audience</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify Content Pillars</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Research Topics & Trends</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Prepare Content Calendar</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Create Scripts & Captions</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Design Posts & Videos</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Publish & Schedule Content</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Monitor Engagement & Results</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Build a consistent brand presence and move audiences from awareness to conversion.
-</div>
-
-</div>
-
-
-<!-- STEP 8 -->
-
-<div class="workflow-step">
-
-<span class="step-number">STEP 08</span>
-
-<h3>Analytics, Tracking & Reporting</h3>
-
-<p class="workflow-subtitle">Performance Measurement & Optimization</p>
-
-<p class="workflow-description">
-Monitor campaign and website performance using analytics tools,
-prepare reports and identify opportunities for continuous improvement.
-</p>
-
-<div class="workflow-content">
-
-<div class="workflow-details">
-
-<h4>Website Performance Metrics</h4>
-
-<ul>
-<li>Sessions and users.</li>
-<li>Traffic sources.</li>
-<li>Engagement rate.</li>
-<li>Click-through rate (CTR).</li>
-<li>Conversion rate.</li>
-</ul>
-
-<h4>Meta Ads Performance Metrics</h4>
-
-<ul>
-<li>Reach and impressions.</li>
-<li>CTR and CPC.</li>
-<li>CPM.</li>
-<li>Number of leads.</li>
-<li>Cost per lead (CPL).</li>
-<li>Return on Ad Spend (ROAS).</li>
-</ul>
-
-<h4>SEO Performance Metrics</h4>
-
-<ul>
-<li>Organic traffic.</li>
-<li>Keyword rankings.</li>
-<li>Search impressions and clicks.</li>
-<li>Organic CTR.</li>
-<li>Indexed pages.</li>
-<li>Backlink growth.</li>
-<li>Google Business Profile performance.</li>
-</ul>
-
-<h4>Reporting & Optimization</h4>
-
-<ul>
-<li>Prepare weekly and monthly reports.</li>
-<li>Compare campaign performance.</li>
-<li>Identify high-performing creatives.</li>
-<li>Analyze audience engagement.</li>
-<li>Identify low-performing campaigns.</li>
-<li>Optimize budgets and targeting.</li>
-<li>Improve landing page conversions.</li>
-<li>Plan future marketing strategies.</li>
-</ul>
-
-</div>
-
-<div class="workflow-chart">
-
-<h4>Analytics & Reporting Flowchart</h4>
-
-<div class="flow-node">Launch Marketing Activities</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Collect Performance Data</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Analyze Website & Ads Metrics</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Evaluate SEO Performance</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Prepare Performance Reports</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Identify Strengths & Weaknesses</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Optimize Marketing Strategy</div>
-<div class="flow-arrow">↓</div>
-<div class="flow-node">Monitor Improved Performance</div>
-
-</div>
-
-</div>
-
-<div class="workflow-goal">
-<strong>Goal:</strong> Make data-driven decisions, improve campaign performance and achieve continuous marketing growth.
-</div>
-
-</div>
-
 </section>
-
 
 <!-- SERVICES -->
 
 <section class="section" id="services">
+<div class="container">
+    <h2>My <span>Services</span></h2>
 
-<h2>My Services</h2>
+    <div class="services-grid">
 
-<div class="grid">
+        <div class="service-card">
+            <div class="service-icon">🔍</div>
+            <h3>Search Engine Optimization</h3>
+            <p>Keyword research, on-page SEO, technical SEO, local SEO and website optimization.</p>
+        </div>
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f" alt="SEO">
-<h3>SEO Optimization</h3>
-<p>Keyword research, on-page SEO, technical SEO, local SEO and backlink building.</p>
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>Social Media Marketing</h3>
+            <p>Social media management, content planning, audience engagement and growth strategies.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎯</div>
+            <h3>Meta Ads</h3>
+            <p>Facebook and Instagram advertising, lead generation and campaign optimization.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h3>Google Ads</h3>
+            <p>Search advertising, keyword targeting, campaign setup and performance monitoring.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✍️</div>
+            <h3>Content Strategy</h3>
+            <p>Content ideas, captions, social media calendars and SEO-friendly content planning.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Analytics & Reporting</h3>
+            <p>Campaign analysis, performance tracking, insights and monthly reporting.</p>
+        </div>
+
+    </div>
 </div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1557838923-2985c318be48" alt="Social Media Marketing">
-<h3>Social Media Marketing</h3>
-<p>Instagram growth, content planning, reels strategy and engagement optimization.</p>
-</div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Paid Advertising">
-<h3>Paid Advertising</h3>
-<p>Meta Ads and Google Ads campaigns focused on lead generation and conversions.</p>
-</div>
-
-</div>
-
 </section>
 
-
-<!-- CORE SKILLS -->
+<!-- SKILLS -->
 
 <section class="section" id="skills">
+<div class="container">
+    <h2>Core <span>Skills</span></h2>
 
-<h2>Core Skills</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>SEO</h3>
-<p>On-page SEO, Technical SEO, Keyword Research, Backlink Building, Local SEO.</p>
+    <div class="skills-grid">
+        <div class="skill">SEO</div>
+        <div class="skill">Social Media Marketing</div>
+        <div class="skill">Meta Ads</div>
+        <div class="skill">Google Ads</div>
+        <div class="skill">Keyword Research</div>
+        <div class="skill">Google Analytics</div>
+        <div class="skill">Google Search Console</div>
+        <div class="skill">Google Business Profile</div>
+        <div class="skill">Ahrefs</div>
+        <div class="skill">SEMrush</div>
+        <div class="skill">Content Planning</div>
+        <div class="skill">Canva & Photoshop</div>
+        <div class="skill">Basic Video Editing</div>
+        <div class="skill">Lead Generation</div>
+        <div class="skill">Competitor Analysis</div>
+        <div class="skill">Performance Reporting</div>
+    </div>
 </div>
-
-<div class="card">
-<h3>Performance Marketing</h3>
-<p>Meta Ads, Google Ads, A/B Testing, Conversion Tracking.</p>
-</div>
-
-<div class="card">
-<h3>Social Media</h3>
-<p>Instagram Growth, Facebook Marketing, Content Strategy.</p>
-</div>
-
-<div class="card">
-<h3>Content Marketing</h3>
-<p>SEO Blogs, Copywriting, Content Planning and Funnel Content.</p>
-</div>
-
-<div class="card">
-<h3>Analytics</h3>
-<p>Google Analytics, Search Console and Performance Reporting.</p>
-</div>
-
-<div class="card">
-<h3>Web Skills</h3>
-<p>HTML, CSS, WordPress and Landing Page Optimization.</p>
-</div>
-
-</div>
-
 </section>
 
-
-<!-- EXPERIENCE -->
+<!-- PROFESSIONAL EXPERIENCE -->
 
 <section class="section" id="experience">
+<div class="container">
 
-<h2>Professional Experience</h2>
+    <h2>Professional <span>Experience</span></h2>
 
-<div class="grid">
+    <div class="experience-grid">
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7" alt="Thrayam Tech Solutions">
-<h3>Thrayam Tech Solutions</h3>
-<p>Digital Marketing Executive – SEO, SMM, Ads and Lead Generation.</p>
+        <a href="https://misuvi.pages.dev/" target="_blank" rel="noopener noreferrer" class="company-card">
+            <div class="company-logo">
+                <img src="YOUR_MISUVI_LOGO_URL" alt="Misuvi Solar Logo">
+            </div>
+            <h3>Misuvi Solar</h3>
+        </a>
+
+        <a href="https://blog.brandme-in.com/" target="_blank" rel="noopener noreferrer" class="company-card">
+            <div class="company-logo">
+                <img src="YOUR_BRANDME_LOGO_URL" alt="Brandme Logo">
+            </div>
+            <h3>Brandme</h3>
+        </a>
+
+        <a href="https://www.thrayamtech.com/" target="_blank" rel="noopener noreferrer" class="company-card">
+            <div class="company-logo">
+                <img src="YOUR_THRAYAM_LOGO_URL" alt="Thrayam Tech Solutions Logo">
+            </div>
+            <h3>Thrayam Tech Solutions</h3>
+        </a>
+
+        <a href="https://gingermediagroup.com/" target="_blank" rel="noopener noreferrer" class="company-card">
+            <div class="company-logo">
+                <img src="YOUR_GINGER_LOGO_URL" alt="Ginger Media Group Logo">
+            </div>
+            <h3>Ginger Media Group</h3>
+        </a>
+
+    </div>
 </div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a" alt="Ginger Media Group">
-<h3>Ginger Media Group</h3>
-<p>Digital Marketing Intern – SEO, Backlinks and Google Ads.</p>
-</div>
-
-</div>
-
 </section>
-
 
 <!-- PROJECTS -->
 
 <section class="section" id="projects">
+<div class="container">
 
-<h2>Projects & Case Studies</h2>
+    <h2>Selected <span>Projects</span></h2>
 
-<div class="grid">
+    <div class="projects-grid">
 
-<div class="card">
-<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Digital Marketing Project">
-<h3>Space Carving</h3>
-<p><strong>Strategy:</strong> SEO + Social Media + Ads</p>
-<p><strong>Result:</strong> Add verified visibility and lead generation results.</p>
+        <div class="project-card">
+            <h3>Misuvi Solar</h3>
+            <p>
+                Worked on solar business digital marketing, SEO activities,
+                social media management, content creation and Meta Ads
+                lead generation campaigns.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Brandme</h3>
+            <p>
+                Worked on SEO, keyword research, content creation,
+                website optimization, social media activities and
+                digital marketing performance reports.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Thrayam Tech Solutions</h3>
+            <p>
+                Supported digital marketing activities including
+                social media management, SEO, content planning
+                and online campaign execution.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>Ginger Media Group</h3>
+            <p>
+                Gained practical experience in digital marketing,
+                content coordination and social media activities
+                through an internship.
+            </p>
+        </div>
+
+    </div>
 </div>
-
-<div class="card">
-<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f" alt="SEO Ranking Project">
-<h3>SEO Ranking Project</h3>
-<p><strong>Strategy:</strong> On-page SEO + Backlinks</p>
-<p><strong>Result:</strong> Add verified ranking and traffic results.</p>
-</div>
-
-</div>
-
 </section>
-
 
 <!-- WHY HIRE ME -->
 
-<section class="section">
+<section class="section" id="why-me">
+<div class="container">
+    <h2>Why Hire <span>Me?</span></h2>
 
-<h2>Why Hire Me</h2>
+    <div class="why-content">
+        <p>
+            I combine practical digital marketing experience with
+            a business-focused approach. I understand that every
+            business has different goals, audiences and challenges.
+        </p>
 
-<div class="grid">
+        <p>
+            From SEO and social media management to paid advertising
+            and performance reporting, I focus on building strategies
+            that support measurable business growth.
+        </p>
 
-<div class="card">
-<h3>Result-Oriented</h3>
-<p>Focus on leads, traffic and marketing performance.</p>
+        <p>
+            I am always ready to learn, experiment, analyze and
+            improve my marketing approach.
+        </p>
+    </div>
 </div>
-
-<div class="card">
-<h3>Data Driven</h3>
-<p>Marketing decisions based on analytics and performance.</p>
-</div>
-
-<div class="card">
-<h3>Multi-Skilled</h3>
-<p>SEO, Paid Ads and Social Media Marketing.</p>
-</div>
-
-<div class="card">
-<h3>Trend Updated</h3>
-<p>AI tools and latest digital marketing strategies.</p>
-</div>
-
-</div>
-
 </section>
-
 
 <!-- CONTACT -->
 
 <section class="section" id="contact">
+<div class="container">
+    <h2>Let's <span>Connect</span></h2>
 
-<h2>Contact Me</h2>
+    <div class="contact-content">
+        <h3>Have a project or opportunity?</h3>
+        <p>Let's discuss how digital marketing can help your business grow.</p>
 
-<p class="section-description">
+        <p>Email: <a href="mailto:rajeshtnk2000@gmail.com">rajeshtnk2000@gmail.com</a></p>
 
-Email: rajestnk2000@gmail.com
+        <p>Phone: <a href="tel:+919025565345">+91 90255 65345</a></p>
 
-<br>
+        <p>Location: Trivandrum, Kerala</p>
 
-Phone: 9025565345
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/rajesh-nr/" target="_blank" rel="noopener noreferrer">
+                View LinkedIn Profile
+            </a>
+        </p>
 
-<br>
-
-LinkedIn: rajesh-nr
-
-</p>
-
-<div style="text-align:center;">
-<a href="mailto:rajestnk2000@gmail.com" class="btn">Contact Me</a>
+        <div style="margin-top:25px;">
+            <a href="mailto:rajeshtnk2000@gmail.com" class="btn btn-primary">
+                Contact Me
+            </a>
+        </div>
+    </div>
 </div>
-
 </section>
-
 
 <!-- FOOTER -->
 
 <footer>
-
-<p>© 2026 Rajesh N | Digital Marketing Portfolio</p>
-
+    <p>© 2026 Rajesh N | Digital Marketing Portfolio. All Rights Reserved.</p>
 </footer>
 
 </body>
